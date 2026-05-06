@@ -1,0 +1,164 @@
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-text animate-in">
+      <span class="hero-tag">✦ Venta y alquiler de vestidos</span>
+      <h1>
+        Luce increíble<br>
+        <em>en cada ocasión</em>
+      </h1>
+      <p>
+        Descubre vestidos para bodas, galas, cócteles y quinceañeras.
+        Te mostramos disponibilidad actualizada para que reserves con mayor seguridad y claridad.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/catalogo" class="btn btn-primary" id="hero-btn-catalogo">
+          Ver catálogo
+        </a>
+        <a routerLink="/ayuda" class="btn btn-outline" id="hero-btn-ayuda">
+          Cómo reservar
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">{{ totalVestidos() }}</span>
+          <span class="stat-label">Diseños publicados</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">24 h</span>
+          <span class="stat-label">Respuesta estimada</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">30%</span>
+          <span class="stat-label">Adelanto para compra</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="carousel-container">
+        @for (v of vestidosDestacados(); track v.id; let i = $index) {
+          <div class="carousel-slide" [class.active]="currentSlide() === i" [style.background]="getGradient(v.categoria)">
+            @if (v.imagen_url) {
+              <img [src]="v.imagen_url" [alt]="v.nombre" class="carousel-img">
+            } @else {
+              <div class="carousel-placeholder">
+                <span>✦ Alicia Styles</span>
+              </div>
+            }
+            <div class="carousel-info">
+              <span class="carousel-tag">{{ v.categoria | titlecase }}</span>
+              <h3 class="carousel-title">{{ v.nombre }}</h3>
+            </div>
+          </div>
+        }
+        @if (vestidosDestacados().length === 0) {
+          <div class="carousel-slide active bg-rose-50 flex items-center justify-center border-2 border-dashed border-rose-200 rounded-[2rem]">
+             <p class="text-rose-400 font-bold">Vitrina en preparación...</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Desplázate</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+
+
+<section class="section-why" id="por-que-elegirnos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">✦ Nuestra promesa</span>
+      <h2>¿Por qué elegir Alicia Styles?</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">👗</div>
+        <h3>Información clara</h3>
+        <p>Mostramos el estado del vestido y guiamos el proceso para que sepas qué hacer en cada paso.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📅</div>
+        <h3>Reservas con control</h3>
+        <p>Cuando envías tu solicitud, el sistema evita que otra persona reserve el mismo diseño al mismo tiempo.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✨</div>
+        <h3>Atención personalizada</h3>
+        <p>Si un modelo ya no está disponible, te ayudamos a encontrar alternativas similares para tu evento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-cta-banner" id="mas-disenos">
+  <div class="cta-banner-bg">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+  </div>
+  <div class="container cta-banner-content">
+    <div class="cta-banner-text">
+      <span class="section-tag" style="color:rgba(255, 255, 255, 0.98)">✦ ¿Necesitas ayuda?</span>
+      <h2>Te orientamos antes de reservar</h2>
+      <p>
+        Si no sabes qué modelo te conviene o tienes dudas sobre tallas, fechas o pagos, puedes escribirnos primero y te guiamos paso a paso.
+      </p>
+    </div>
+    <div class="cta-banner-actions">
+      <a routerLink="/ayuda" class="btn btn-gold" id="cta-banner-ayuda">
+        Ver ayuda
+      </a>
+      <a routerLink="/contacto" class="btn btn-outline-white" id="cta-banner-contacto">
+        Hablar con el equipo
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-testimonials" id="testimonios">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">✦ Lo que dicen nuestras clientas</span>
+      <h2>Experiencias reales</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="testimonials-grid">
+      <blockquote class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"El proceso fue claro desde el inicio y me confirmaron rápido si el vestido seguía disponible. Me sentí muy acompañada."</p>
+        <footer>
+          <div class="avatar">M</div>
+          <div><strong>María V.</strong><br><span>Quinceañera</span></div>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Me encantó que me explicaran el adelanto y los tiempos de confirmación. Todo fue muy ordenado y fácil de entender."</p>
+        <footer>
+          <div class="avatar">S</div>
+          <div><strong>Sofía R.</strong><br><span>Vestido de novia</span></div>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Cuando el primer diseño ya no estaba disponible, me mostraron otras opciones parecidas y encontré una mejor todavía."</p>
+        <footer>
+          <div class="avatar">A</div>
+          <div><strong>Andrea C.</strong><br><span>Vestido de cóctel</span></div>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>

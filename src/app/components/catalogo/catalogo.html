@@ -1,0 +1,259 @@
+<section class="cat-header">
+  <div class="cat-header-bg"></div>
+  <div class="container cat-header-content">
+    <span class="section-tag">Coleccion completa</span>
+    <h1>Catalogo de vestidos</h1>
+    <p>Explora los disenos disponibles para compra o alquiler. Si un vestido ya esta apartado, lo veras marcado para evitar reservas duplicadas.</p>
+    <div class="cat-capacity">
+      <div class="capacity-bar">
+        <div class="capacity-fill" [style.width.%]="(totalVestidos() / maxVestidos) * 100"></div>
+      </div>
+      <span>{{ totalVestidos() }} disenos publicados</span>
+    </div>
+  </div>
+</section>
+
+<section class="cat-filters-section">
+  <div class="container">
+    <div class="filters-row">
+      <div class="filter-group">
+        <span class="filter-label">Servicio:</span>
+        <div class="filter-pills">
+          @for (t of types; track t.value) {
+            <button class="filter-pill"
+                    [class.active]="filterType() === t.value"
+                    (click)="setType(t.value)"
+                    [id]="'filter-type-' + t.value">
+              {{ t.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Categoria:</span>
+        <div class="filter-pills">
+          @for (c of categories; track c.value) {
+            <button class="filter-pill"
+                    [class.active]="filterCat() === c.value"
+                    (click)="setCat(c.value)"
+                    [id]="'filter-cat-' + c.value">
+              {{ c.label }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="results-count">
+      <span>{{ vestidosFiltrados().length }} vestido{{ vestidosFiltrados().length !== 1 ? 's' : '' }} encontrado{{ vestidosFiltrados().length !== 1 ? 's' : '' }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="cat-grid-section">
+  <div class="container">
+    @if (vestidosFiltrados().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">Vestido</div>
+        <h3>No encontramos vestidos con esos filtros</h3>
+        <p>Prueba con otra categoria o cambia el tipo de servicio.</p>
+        <button class="btn btn-primary" (click)="setType('todos'); setCat('todos')" id="btn-limpiar-filtros">
+          Ver todos los vestidos
+        </button>
+      </div>
+    }
+
+    <div class="catalog-alert">
+      Los vestidos con estado <strong>No disponible</strong> ya fueron apartados o estan en gestion por el equipo.
+    </div>
+
+    <div class="cat-grid">
+      @for (vestido of vestidosFiltrados(); track vestido.id) {
+        <article class="dress-card" [class.is-unavailable]="!vestido.disponible" [id]="'dress-' + vestido.id">
+          <div class="dress-img-wrap" [style.background]="getGradient(vestido.categoria)">
+            @if (vestido.imagen_url) {
+              <img [src]="vestido.imagen_url" [alt]="vestido.nombre" loading="lazy">
+            } @else {
+              <div class="img-placeholder">
+                <svg width="36" height="50" viewBox="0 0 60 80" fill="none">
+                  <path d="M20 0 L10 20 L0 80 L60 80 L50 20 L40 0 Q30 8 20 0Z" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+                  <ellipse cx="30" cy="8" rx="8" ry="10" fill="rgba(255,255,255,0.3)" />
+                </svg>
+                <span>Foto proxima</span>
+              </div>
+            }
+
+            <div class="dress-badges">
+              @if (vestido.tipo === 'venta' || vestido.tipo === 'ambos') {
+                <span class="badge badge-venta">Venta</span>
+              }
+              @if (vestido.tipo === 'alquiler' || vestido.tipo === 'ambos') {
+                <span class="badge badge-alquiler">Alquiler</span>
+              }
+            </div>
+
+            <span class="availability-chip" [class.unavailable]="!vestido.disponible">
+              {{ getDisponibilidadTexto(vestido) }}
+            </span>
+
+            <div class="dress-overlay">
+              <button class="btn btn-outline-white btn-sm" (click)="openModal(vestido)" [id]="'btn-modal-' + vestido.id">
+                Ver detalles
+              </button>
+            </div>
+          </div>
+
+          <div class="dress-info">
+            <div class="dress-meta">
+              <span class="dress-category">{{ vestido.categoria }}</span>
+            </div>
+
+            <h3>{{ vestido.nombre }}</h3>
+            <p class="dress-status-copy">
+              {{ vestido.disponible ? 'Disponible para iniciar tu solicitud hoy mismo.' : 'No disponible por ahora. Escribenos y te mostramos opciones parecidas.' }}
+            </p>
+
+            <div class="dress-prices">
+              <span class="text-xs font-bold text-rose-500 uppercase tracking-widest">
+                {{ vestido.disponible ? 'Reserva con seguimiento del equipo' : 'Estado actualizado en tiempo real' }}
+              </span>
+            </div>
+
+            <button class="btn btn-primary btn-sm w-full"
+                    (click)="openModal(vestido)"
+                    [id]="'btn-detalle-' + vestido.id">
+              {{ vestido.disponible ? 'Ver detalles y reservar' : 'Ver detalles' }}
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cat-more-cta">
+  <div class="container">
+    <div class="more-cta-card">
+      <div class="more-cta-icon">Nueva opcion</div>
+      <h2>No encontraste el diseno ideal?</h2>
+      <p>
+        Tenemos mas modelos en tienda y nuevas llegadas con frecuencia.
+        <strong>Escribenos y te ayudamos a elegir la mejor opcion para tu evento.</strong>
+      </p>
+      <div class="more-cta-actions">
+        <a routerLink="/contacto" class="btn btn-primary" id="cat-cta-contacto">
+          Ir a contacto
+        </a>
+        <a routerLink="/ayuda" class="btn btn-dark" id="cat-cta-ayuda">
+          Ver ayuda
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (selectedVestido()) {
+  <div class="modal-backdrop" (click)="closeModal()" id="modal-backdrop">
+    <div class="modal" (click)="$event.stopPropagation()" id="modal-dress-detail" role="dialog">
+      <button class="modal-close" (click)="closeModal()" id="modal-close-btn" aria-label="Cerrar">X</button>
+
+      <div class="modal-img" [style.background]="getGradient(selectedVestido()!.categoria)">
+        @if (selectedVestido()!.imagen_url) {
+          <img [src]="selectedVestido()!.imagen_url" [alt]="selectedVestido()!.nombre">
+        } @else {
+          <div class="img-placeholder">
+            <svg width="60" height="80" viewBox="0 0 60 80" fill="none">
+              <path d="M20 0 L10 20 L0 80 L60 80 L50 20 L40 0 Q30 8 20 0Z" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+              <ellipse cx="30" cy="8" rx="8" ry="10" fill="rgba(255,255,255,0.3)" />
+            </svg>
+            <span>Foto proximamente</span>
+          </div>
+        }
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-badges">
+          @if (selectedVestido()!.tipo === 'venta' || selectedVestido()!.tipo === 'ambos') {
+            <span class="badge badge-venta">Venta</span>
+          }
+          @if (selectedVestido()!.tipo === 'alquiler' || selectedVestido()!.tipo === 'ambos') {
+            <span class="badge badge-alquiler">Alquiler</span>
+          }
+        </div>
+
+        <span class="availability-chip modal-chip" [class.unavailable]="!selectedVestido()!.disponible">
+          {{ getDisponibilidadTexto(selectedVestido()!) }}
+        </span>
+
+        <h2>{{ selectedVestido()!.nombre }}</h2>
+        <p class="modal-desc">{{ selectedVestido()!.descripcion || 'Indicanos tu talla, la fecha del evento y el tipo de servicio que te interesa. Te ayudaremos a continuar paso a paso.' }}</p>
+
+        @if (selectedVestido()!.color) {
+          <div class="modal-detail-row">
+            <span>Color:</span><strong>{{ selectedVestido()!.color }}</strong>
+          </div>
+        }
+        @if (selectedVestido()!.material) {
+          <div class="modal-detail-row">
+            <span>Material:</span><strong>{{ selectedVestido()!.material }}</strong>
+          </div>
+        }
+
+        <div class="modal-sizes">
+          <h3 class="text-xs font-black uppercase tracking-widest text-neutral-500 mb-3">Tallas y Disponibilidad:</h3>
+          <div class="size-pills">
+            @for (size of selectedVestido()!.tallas; track size) {
+              <div class="flex flex-col items-center gap-1">
+                <span class="size-pill"
+                      [class.size-pill-unavailable]="selectedVestido()!.tallas_ocupadas?.includes(size)">
+                  {{ size }}
+                </span>
+                @if (selectedVestido()!.tallas_ocupadas?.includes(size)) {
+                  <span class="text-[8px] font-black uppercase text-rose-400">Agotada</span>
+                } @else {
+                  <span class="text-[8px] font-black uppercase text-emerald-500">Disponible</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <p class="text-center text-neutral-500 italic mt-4 p-4 bg-neutral-50 rounded-xl border border-neutral-100">
+          El catalogo muestra el estado actualizado del vestido. Si ya no esta disponible, nuestro equipo puede ayudarte con disenos parecidos.
+        </p>
+
+        @if (!selectedVestido()!.disponible) {
+          <a routerLink="/contacto" class="btn btn-outline w-full" (click)="closeModal()" id="modal-btn-contacto">
+            Consultar opciones similares
+          </a>
+        } @else if (selectedVestido()!.tipo === 'ambos') {
+          <div class="modal-actions-grid">
+            <a routerLink="/contacto"
+               [queryParams]="getReservaQueryParams(selectedVestido()!, 'alquiler')"
+               class="btn btn-primary btn-sm w-full"
+               (click)="closeModal()"
+               id="modal-btn-reservar-alquiler">
+              Solicitar alquiler
+            </a>
+            <a routerLink="/contacto"
+               [queryParams]="getReservaQueryParams(selectedVestido()!, 'compra')"
+               class="btn btn-outline btn-sm w-full"
+               (click)="closeModal()"
+               id="modal-btn-reservar-compra">
+              Solicitar compra
+            </a>
+          </div>
+        } @else {
+          <a routerLink="/contacto"
+             [queryParams]="getReservaQueryParams(selectedVestido()!)"
+             class="btn btn-primary w-full"
+             (click)="closeModal()"
+             id="modal-btn-reservar">
+            {{ selectedVestido()!.tipo === 'venta' ? 'Solicitar compra de este vestido' : 'Solicitar reserva de este vestido' }}
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+}

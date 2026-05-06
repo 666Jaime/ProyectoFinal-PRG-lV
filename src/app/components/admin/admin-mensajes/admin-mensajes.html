@@ -1,0 +1,88 @@
+<div class="messages-container animate-in">
+
+  <!-- Header Section -->
+  <header class="inbox-header">
+    <div class="header-title">
+      <h1>Bandeja de Consultas</h1>
+      <p>Escucha y responde a tus clientas de Alicia Styles</p>
+    </div>
+    <div class="hidden md:flex items-center gap-4">
+      <div class="text-right">
+        <span class="block text-[10px] font-black uppercase tracking-widest text-rose-500">Estado del Sistema</span>
+        <span class="text-sm font-bold text-neutral-400 italic">Sincronizado en tiempo real</span>
+      </div>
+      <div class="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center text-2xl text-rose-400">📫</div>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="p-20 text-center flex flex-col items-center">
+      <div class="w-14 h-14 border-4 border-neutral-100 border-t-rose-500 rounded-full animate-spin mb-6"></div>
+      <p class="text-xs font-black uppercase tracking-[0.3em] text-neutral-400">Recuperando correspondencia...</p>
+    </div>
+  } @else if (mensajes().length === 0) {
+    <div class="max-w-md mx-auto mt-10 p-12 bg-white rounded-[3rem] shadow-xl text-center border border-neutral-50">
+      <div class="w-24 h-24 bg-neutral-50 rounded-full flex items-center justify-center text-5xl mx-auto mb-8 shadow-inner">✉️</div>
+      <h3 class="text-2xl font-black text-neutral-800">Silencio Total</h3>
+      <p class="text-neutral-500 mt-2 leading-relaxed">No hay mensajes pendientes por ahora. ¡Todo está bajo control!</p>
+    </div>
+  } @else {
+    <div class="messages-grid">
+      @for (m of mensajes(); track m.id) {
+        <article class="message-card" [class.archived]="m.estado === 'cerrado'">
+          
+          <!-- Top Row: Status & Time -->
+          <div class="flex justify-between items-start">
+            <span class="status-tag" [class]="'tag-' + m.estado">
+              {{ m.estado }}
+            </span>
+            <div class="time-stamp">
+              <div class="time-date">{{ m.creado_en | date:'dd MMMM' }}</div>
+              <div class="time-hour">{{ m.creado_en | date:'HH:mm' }} HS</div>
+            </div>
+          </div>
+
+          <!-- Sender Details -->
+          <div class="sender-info">
+            <h3 class="tracking-tight">{{ m.nombre_cliente || m.nombre }}</h3>
+            <div class="sender-meta">
+              <a [href]="'mailto:' + m.email" class="meta-link">
+                <span>✉</span> {{ m.email }}
+              </a>
+              @if (m.telefono) {
+                <a [href]="'tel:' + m.telefono" class="meta-link" style="color: #6B7280;">
+                  <span style="color: #10B981;">📞</span> {{ m.telefono }}
+                </a>
+              }
+            </div>
+          </div>
+
+          <!-- Message Body -->
+          <div class="message-body">
+            <p class="message-text">{{ m.mensaje }}</p>
+          </div>
+
+          <!-- Actions -->
+          <div class="card-footer">
+            @if (m.estado === 'nuevo') {
+              <button (click)="cambiarEstado(m.id, 'leido')" [disabled]="updatingId() === m.id" 
+                      class="btn-message btn-read">
+                Marcar Leído
+              </button>
+            }
+            @if (m.estado !== 'cerrado') {
+              <button (click)="cambiarEstado(m.id, 'cerrado')" [disabled]="updatingId() === m.id" 
+                      class="btn-message btn-archive">
+                Archivar
+              </button>
+            } @else {
+              <div class="flex-1 py-3 text-center text-[10px] font-black uppercase tracking-widest text-neutral-300">Mensaje Archivado</div>
+            }
+          </div>
+
+        </article>
+      }
+    </div>
+  }
+
+</div>

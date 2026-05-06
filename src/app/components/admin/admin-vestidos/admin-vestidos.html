@@ -1,0 +1,260 @@
+<div class="admin-container animate-in">
+  
+  <!-- Header Section -->
+  <header class="glass-header">
+    <div class="header-title">
+      <h1>Vitrina de Gala</h1>
+      <p class="header-subtitle">Gestión de inventario y alta costura para Alicia Styles</p>
+    </div>
+    <button (click)="showForm.set(!showForm())" class="btn-add">
+      @if (showForm()) {
+        <span class="text-xl">✕</span>
+        <span>Cerrar Panel</span>
+      } @else {
+        <span class="text-2xl">+</span>
+        <span>Publicar Nuevo Diseño</span>
+      }
+    </button>
+  </header>
+
+  <!-- Status Messages -->
+  @if (successMsg()) {
+    <div class="mb-8 p-4 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-2xl flex items-center gap-3 animate-in">
+      <span class="text-xl">✨</span>
+      <span class="font-bold">{{ successMsg() }}</span>
+    </div>
+  }
+
+  <!-- New Dress Form -->
+  @if (showForm()) {
+    <section class="form-card">
+      <div class="mb-10">
+        <h2 class="text-2xl font-black text-neutral-900 mb-2">Ingresar Nueva Prenda</h2>
+        <p class="text-neutral-500 font-medium">Define los detalles del diseño para su publicación inmediata en el catálogo.</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #vForm="ngForm" class="space-y-12">
+        
+        <!-- Live Preview Banner -->
+        <div class="preview-banner">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-widest text-rose-300 block mb-2">Vista Previa Automática</span>
+              <h3 class="text-2xl font-black">{{ buildDisplayName() }}</h3>
+              <p class="text-neutral-300 text-sm mt-2 italic max-w-2xl">"{{ buildDescription() }}"</p>
+            </div>
+            <div class="shrink-0 flex gap-2">
+              @for (t of form.tallas; track t) {
+                <span class="px-2 py-1 bg-white/10 rounded-md text-[10px] font-bold">{{ t }}</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Col 1: Core Details -->
+          <div class="space-y-8">
+            <div class="input-group">
+              <label>Categoría del Vestido</label>
+              <select [(ngModel)]="form.categoria" name="categoria" class="premium-input">
+                @for (cat of categorias; track cat.value) {
+                  <option [value]="cat.value">{{ cat.label }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Modalidad de Servicio</label>
+              <select [(ngModel)]="form.tipo" name="tipo" class="premium-input">
+                @for (t of tipos; track t.value) {
+                  <option [value]="t.value">{{ t.label }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="input-group">
+                <label>Color Predominante</label>
+                <input type="text" [(ngModel)]="form.color" name="color" class="premium-input" placeholder="Ej: Esmeralda">
+              </div>
+              <div class="input-group">
+                <label>Material / Tela</label>
+                <input type="text" [(ngModel)]="form.material" name="material" class="premium-input" placeholder="Ej: Seda Shantung">
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Pricing & Photos -->
+          <div class="space-y-8">
+            <div class="grid grid-cols-2 gap-4">
+              @if (form.tipo === 'alquiler' || form.tipo === 'ambos') {
+                <div class="input-group">
+                  <label>Precio Alquiler (Bs)</label>
+                  <input type="number" [(ngModel)]="form.precio_alquiler" name="precio_alquiler" class="premium-input text-rose-500" placeholder="0">
+                </div>
+              }
+              @if (form.tipo === 'venta' || form.tipo === 'ambos') {
+                <div class="input-group">
+                  <label>Precio Venta (Bs)</label>
+                  <input type="number" [(ngModel)]="form.precio_venta" name="precio_venta" class="premium-input text-gold-600" placeholder="0">
+                </div>
+              }
+            </div>
+
+            <div class="input-group">
+              <label>Fotografía Oficial</label>
+              <div class="relative">
+                <input type="file" (change)="onFileSelected($event)" id="file-upload" class="hidden" accept="image/*">
+                <label for="file-upload" class="flex items-center justify-center border-2 border-dashed border-neutral-200 rounded-2xl p-8 hover:border-rose-400 hover:bg-rose-50 transition-all cursor-pointer bg-white/50">
+                  @if (selectedFileName()) {
+                    <div class="flex items-center gap-3 text-emerald-600 font-bold">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                      <span>{{ selectedFileName() | slice:0:25 }}</span>
+                    </div>
+                  } @else {
+                    <div class="text-center">
+                      <span class="text-3xl block mb-2">📸</span>
+                      <span class="text-[10px] font-black uppercase tracking-widest text-neutral-400">Subir Imagen HD</span>
+                    </div>
+                  }
+                </label>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-white/50 p-4 rounded-2xl border border-neutral-100">
+              <input type="checkbox" [(ngModel)]="form.es_destacado" name="es_destacado" class="w-5 h-5 accent-rose-500 rounded cursor-pointer">
+              <div>
+                <span class="font-black text-xs uppercase block">Destacar en Vitrina</span>
+                <span class="text-[9px] text-neutral-400 font-bold uppercase">Aparecerá en el inicio de la tienda</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 3: Sizes -->
+          <div class="space-y-6">
+            <div class="input-group">
+              <label>Tallas en Stock</label>
+              <div class="flex flex-wrap gap-3">
+                @for (t of TODAS_TALLAS; track t) {
+                  <button type="button" (click)="toggleTalla(t)"
+                          class="w-12 h-12 rounded-xl border-2 font-black text-xs transition-all flex items-center justify-center"
+                          [class]="hasTalla(t) ? 'bg-neutral-900 border-neutral-900 text-white shadow-lg scale-110' : 'bg-white border-neutral-100 text-neutral-400 hover:border-rose-300 hover:text-rose-500'">
+                    {{ t }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        @if (errorMsg()) {
+          <div class="p-4 bg-red-50 border border-red-100 text-red-600 rounded-xl font-bold flex items-center gap-2">
+            <span>⚠️</span> {{ errorMsg() }}
+          </div>
+        }
+
+        <div class="flex justify-end pt-8 border-t border-neutral-100">
+          <button type="submit" [disabled]="loading()" 
+                  class="px-10 py-4 bg-neutral-900 text-white rounded-full font-black flex items-center gap-3 hover:bg-neutral-800 transition-all shadow-xl disabled:opacity-50">
+            @if (loading()) {
+              <div class="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+              <span>Procesando...</span>
+            } @else {
+              <span>✨ PUBLICAR DISEÑO</span>
+            }
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <!-- Inventory List -->
+  <section class="inventory-card">
+    <div class="table-header">
+      <div>
+        <h2 class="text-xl font-black text-neutral-900">Catálogo Actual</h2>
+        <p class="text-xs text-neutral-400 font-bold uppercase mt-1">{{ vestidosService.totalVestidos() }} diseños en vitrina</p>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="premium-table">
+        <thead>
+          <tr>
+            <th>Diseño / Referencia</th>
+            <th>Categoría</th>
+            <th>Inversión</th>
+            <th>Stock Tallas</th>
+            <th>Estado</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of vestidosService.vestidos(); track v.id) {
+            <tr class="hover:bg-neutral-50/50 transition-all">
+              <td>
+                <div class="dress-info">
+                  <div class="w-14 h-14 rounded-xl bg-neutral-100 bg-cover bg-center overflow-hidden border border-neutral-200"
+                       [style.backgroundImage]="v.imagen_url ? 'url(' + v.imagen_url + ')' : ''">
+                    @if (!v.imagen_url) { <div class="flex items-center justify-center h-full text-[9px] font-black text-neutral-300">NO FOTO</div> }
+                  </div>
+                  <div>
+                    <div class="dress-name">{{ v.nombre }}</div>
+                    <div class="dress-id">REF: {{ v.id | slice:0:8 }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="text-[10px] font-black uppercase tracking-widest bg-white border border-neutral-200 px-3 py-1 rounded-lg">
+                  {{ v.categoria }}
+                </span>
+              </td>
+              <td>
+                <div class="flex flex-col gap-2">
+                  @if (v.precio_alquiler) {
+                    <div class="price-tag">
+                      <span class="price-value text-rose-500">Bs. {{ v.precio_alquiler }}</span>
+                      <span class="price-type">Alquiler</span>
+                    </div>
+                  }
+                  @if (v.precio_venta) {
+                    <div class="price-tag">
+                      <span class="price-value text-gold-600">Bs. {{ v.precio_venta }}</span>
+                      <span class="price-type">Venta</span>
+                    </div>
+                  }
+                </div>
+              </td>
+              <td>
+                <div class="flex flex-wrap gap-1 max-w-[120px]">
+                  @for (t of v.tallas; track t) {
+                    <span class="text-[9px] w-6 h-6 flex items-center justify-center rounded-md font-bold border"
+                          [class]="v.tallas_ocupadas?.includes(t) ? 'bg-neutral-100 text-neutral-300 border-neutral-200 opacity-50' : 'bg-white text-neutral-700 border-neutral-200 shadow-sm'">
+                      {{ t }}
+                    </span>
+                  }
+                </div>
+              </td>
+              <td>
+                <div class="flex flex-col gap-2">
+                  <span class="badge-status w-fit" [class]="v.disponible ? 'status-available' : 'status-reserved'">
+                    {{ v.disponible ? 'Disponible' : 'En Reserva' }}
+                  </span>
+                  @if (v.es_destacado) {
+                    <span class="text-[8px] font-black bg-gold-100 text-gold-700 px-2 py-0.5 rounded border border-gold-200 uppercase w-fit">⭐ Destacado</span>
+                  }
+                </div>
+              </td>
+              <td class="text-right">
+                <button (click)="deleteVestido(v.id)" class="btn-delete" title="Eliminar de la vitrina">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,264 @@
+/* Admin Vestidos - Premium Glassmorphism Design */
+
+:host {
+  display: block;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(232, 120, 154, 0.2);
+  --premium-shadow: 0 12px 40px -10px rgba(184, 94, 131, 0.15);
+  --accent-rose: #E8789A;
+  --accent-gold: #C9A84C;
+  --bg-section: #fdfafb;
+}
+
+.admin-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fdfafb 0%, #f7f0f2 100%);
+}
+
+/* --- Header Section --- */
+.glass-header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 2rem;
+  padding: 2.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--premium-shadow);
+}
+
+.header-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #2D2231;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.header-subtitle {
+  color: #8B8390;
+  font-weight: 500;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #E8789A 0%, #B85E83 100%);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 99px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-add:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(232, 120, 154, 0.4);
+}
+
+/* --- Form Section --- */
+.form-card {
+  background: white;
+  border: 2px solid var(--accent-rose);
+  border-radius: 3rem;
+  padding: 4rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 30px 60px -12px rgba(184, 94, 131, 0.2);
+  animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.input-group label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #4A424F;
+  margin-left: 0.5rem;
+}
+
+.premium-input {
+  background: #fcfbfc;
+  border: 2px solid #f0edf0;
+  padding: 1.25rem 1.75rem;
+  border-radius: 1.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  color: #2D2231;
+}
+
+.premium-input:focus {
+  background: white;
+  border-color: var(--accent-rose);
+  box-shadow: 0 0 0 5px rgba(232, 120, 154, 0.15);
+  outline: none;
+}
+
+/* --- Preview Banner --- */
+.preview-banner {
+  background: linear-gradient(135deg, #2D2231 0%, #4A424F 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-banner::after {
+  content: 'PREVIEW';
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  font-size: 5rem;
+  font-weight: 900;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* --- Table Section --- */
+.inventory-card {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 3rem;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+}
+
+.table-header {
+  padding: 3rem 4rem;
+  background: #fcfbfc;
+  border-bottom: 1px solid #f0edf0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.premium-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.premium-table th {
+  background: #f8f6f8;
+  padding: 2rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #4A424F;
+}
+
+.premium-table td {
+  padding: 2rem;
+  border-bottom: 1px solid #f8f6f8;
+  vertical-align: middle;
+}
+
+.premium-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dress-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.dress-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 1rem;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dress-name {
+  font-weight: 800;
+  color: #2D2231;
+  font-size: 1.1rem;
+}
+
+.dress-id {
+  font-size: 0.7rem;
+  color: #B8B3AC;
+  font-weight: 600;
+}
+
+/* --- Badges --- */
+.badge-status {
+  padding: 0.4rem 1rem;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-available { background: #E6F6F0; color: #059669; }
+.status-reserved { background: #FFF7ED; color: #D97706; }
+
+.price-tag {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.price-value {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.price-type {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* --- Actions --- */
+.btn-delete {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  color: #EF4444;
+  background: transparent;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete:hover {
+  background: #FEE2E2;
+  transform: scale(1.1);
+}
+
+@media (max-width: 1024px) {
+  .glass-header { flex-direction: column; gap: 1.5rem; text-align: center; }
+}

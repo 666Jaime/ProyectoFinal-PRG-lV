@@ -1,0 +1,206 @@
+/* =====================================================
+   ADMIN SHELL — Estructura y Navegación
+   Heurística: Consistencia y Estándares
+   ===================================================== */
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FFF5F7 0%, #F8F5F2 100%);
+}
+
+/* ---- Sidebar (Barra Lateral) ---- */
+.admin-sidebar {
+  width: 280px;
+  background-color: #2D2231; /* neutral-900 */
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 50;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+}
+
+.admin-brand {
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.admin-brand-icon {
+  font-size: 1.5rem;
+  color: #C9A84C; /* gold-400 */
+}
+
+.admin-brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.admin-brand-sub {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ---- Navegación ---- */
+.admin-nav {
+  padding: 1.5rem 0.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+
+.admin-nav-link:hover {
+  background-color: rgba(255,255,255,0.05);
+  color: #ffffff;
+}
+
+.admin-nav-link--active {
+  background-color: #B85E83 !important; /* rose-500 */
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(184, 94, 131, 0.3);
+}
+
+.admin-nav-icon {
+  font-size: 1.2rem;
+}
+
+/* ---- Sidebar Footer ---- */
+.admin-sidebar-footer {
+  padding: 1.5rem;
+  background-color: rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-back-store {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #C9A84C;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 0.25s;
+}
+
+.admin-back-store:hover {
+  color: #F0DFA0;
+}
+
+.admin-user-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.admin-user-avatar {
+  width: 36px;
+  height: 36px;
+  background-color: #B85E83;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.admin-user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-user-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  font-weight: 700;
+}
+
+.admin-user-email {
+  font-size: 0.8rem;
+  color: white;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.admin-logout-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 0.6rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.25s;
+}
+
+.admin-logout-btn:hover {
+  background-color: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+/* ---- Contenido Principal ---- */
+.admin-main {
+  flex: 1;
+  padding: 2.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  .admin-main {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,74 @@
+<header class="navbar" [class.scrolled]="isScrolled()" [class.on-dark]="isDarkHeader() && !isScrolled()">
+  <div class="nav-container container">
+
+    <a routerLink="/home" class="logo" (click)="closeMenu()">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">
+        <span class="logo-main">Alicia</span>
+        <span class="logo-sub">Styles</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" [class.open]="menuOpen()" role="navigation" aria-label="Menú principal">
+      <a routerLink="/home"
+         routerLinkActive="active"
+         (click)="closeMenu()"
+         id="nav-inicio">Inicio</a>
+
+      <a routerLink="/catalogo"
+         routerLinkActive="active"
+         (click)="closeMenu()"
+         id="nav-catalogo">Catálogo</a>
+
+      <a routerLink="/contacto"
+         routerLinkActive="active"
+         (click)="closeMenu()"
+         id="nav-contacto">Contacto</a>
+
+      <a routerLink="/ayuda"
+         routerLinkActive="active"
+         (click)="closeMenu()"
+         id="nav-ayuda">Ayuda</a>
+
+      <a routerLink="/contacto"
+         class="nav-cta btn btn-primary"
+         (click)="closeMenu()"
+         id="nav-reservar">Reservar ahora</a>
+
+      @if (currentUser()) {
+        <a routerLink="/admin/vestidos"
+           class="nav-cta btn btn-outline admin-entry-btn"
+           (click)="closeMenu()"
+           id="nav-admin-panel">
+          Panel admin
+        </a>
+
+        <button (click)="onLogout()"
+                class="nav-cta btn btn-outline logout-btn">
+          Cerrar sesión
+        </button>
+      } @else {
+        <a routerLink="/login"
+           class="nav-cta btn btn-outline admin-entry-btn"
+           (click)="closeMenu()"
+           id="nav-login-admin">
+          Administrar
+        </a>
+      }
+    </nav>
+
+    <button class="hamburger" (click)="toggleMenu()"
+            [class.open]="menuOpen()"
+            aria-label="Abrir menú"
+            id="btn-hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  @if (menuOpen()) {
+    <div class="nav-overlay" (click)="closeMenu()"></div>
+  }
+</header>

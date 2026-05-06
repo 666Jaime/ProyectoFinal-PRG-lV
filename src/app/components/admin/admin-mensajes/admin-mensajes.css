@@ -1,0 +1,197 @@
+/* Admin Mensajes - Premium Inbox Design */
+
+:host {
+  display: block;
+  --glass-bg: #ffffff;
+  --glass-border: rgba(232, 120, 154, 0.3);
+  --premium-shadow: 0 15px 45px rgba(184, 94, 131, 0.1);
+  --bg-messages: #fcfbfc;
+}
+
+.messages-container {
+  padding: 3rem;
+  max-width: 1500px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--bg-messages);
+}
+
+/* --- Header Section --- */
+.inbox-header {
+  background: white;
+  border: 2px solid var(--glass-border);
+  border-radius: 3rem;
+  padding: 4rem 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4rem;
+  box-shadow: var(--premium-shadow);
+}
+
+.header-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: #2D2231;
+  letter-spacing: -0.02em;
+}
+
+.header-title p {
+  color: #8B8390;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* --- Grid Layout --- */
+.messages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 2rem;
+}
+
+/* --- Message Card --- */
+.message-card {
+  background: white;
+  border: 2px solid #f0edf0;
+  border-radius: 2.5rem;
+  padding: 3rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.message-card:hover {
+  transform: translateY(-10px);
+  border-color: #E8789A;
+  box-shadow: 0 30px 60px rgba(184, 94, 131, 0.2);
+}
+
+.message-card.archived {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+}
+
+/* --- Status Badges --- */
+.status-tag {
+  padding: 0.4rem 1rem;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  width: fit-content;
+}
+
+.tag-nuevo { background: #FEF3C7; color: #D97706; }
+.tag-leido { background: #E0F2FE; color: #0EA5E9; }
+.tag-cerrado { background: #F3F4F6; color: #6B7280; }
+
+/* --- Content Typography --- */
+.sender-info h3 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #1F2937;
+  margin-bottom: 0.25rem;
+}
+
+.sender-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.meta-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #E8789A;
+  transition: opacity 0.2s;
+}
+
+.meta-link:hover { opacity: 0.7; }
+
+.message-body {
+  background: rgba(0, 0, 0, 0.02);
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  position: relative;
+}
+
+.message-body::before {
+  content: '"';
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  font-size: 3rem;
+  font-family: serif;
+  color: rgba(0,0,0,0.05);
+  line-height: 1;
+}
+
+.message-text {
+  font-size: 0.95rem;
+  color: #4B5563;
+  line-height: 1.6;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* --- Footer Actions --- */
+.card-footer {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.btn-message {
+  flex: 1;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btn-read {
+  background: white;
+  border: 2px solid #E0F2FE;
+  color: #0EA5E9;
+}
+
+.btn-read:hover { background: #E0F2FE; }
+
+.btn-archive {
+  background: #1F2937;
+  color: white;
+}
+
+.btn-archive:hover { background: #111827; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+.time-stamp {
+  position: absolute;
+  top: 2.5rem;
+  right: 2.5rem;
+  text-align: right;
+}
+
+.time-date { font-size: 0.65rem; font-weight: 900; color: #B8B3AC; text-transform: uppercase; }
+.time-hour { font-size: 0.6rem; font-weight: 700; color: #D1D5DB; }
+
+@media (max-width: 768px) {
+  .messages-grid { grid-template-columns: 1fr; }
+  .inbox-header { padding: 2rem; flex-direction: column; text-align: center; gap: 1.5rem; }
+}

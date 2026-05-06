@@ -1,0 +1,96 @@
+<div class="reportes-container">
+
+  <!-- ======= HEADER ======= -->
+  <header class="reportes-header">
+    <div class="reportes-title">
+      <h1>Estadísticas y Reportes</h1>
+      <p>Análisis detallado de ventas, reservas y rendimiento del catálogo.</p>
+    </div>
+    <div class="reportes-actions">
+      <button (click)="loadData()" class="btn-export secondary">
+        <span>🔄 Actualizar</span>
+      </button>
+      <button (click)="exportPDF()" class="btn-export">
+        <span>📄 Exportar PDF</span>
+      </button>
+    </div>
+  </header>
+
+  @if (loading) {
+  <div class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Analizando datos de Supabase...</p>
+  </div>
+  } @else {
+
+  <!-- ======= STATS SECTION ======= -->
+  <h2 class="section-title">
+    <span>📊</span> Resumen de Métricas
+  </h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-info">
+        <span class="stat-label">Ingresos Totales</span>
+        <span class="stat-value">{{ stats.totalRevenue | currency:'BOB':'symbol-narrow':'1.0-0' }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-info">
+        <span class="stat-label">Total Reservas</span>
+        <span class="stat-value">{{ stats.totalReservations }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-info">
+        <span class="stat-label">Pendientes</span>
+        <span class="stat-value">{{ stats.pendingReservations }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <span class="stat-label">Confirmadas</span>
+        <span class="stat-value">{{ stats.confirmedReservations }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= CHARTS GRID ======= -->
+  <div class="charts-grid">
+
+    <!-- Line Chart: Sales -->
+    <div class="chart-card">
+      <h3>
+        <span style="font-size: 1.2rem;">📈</span>
+        Ingresos Mensuales
+      </h3>
+      <div class="chart-wrapper">
+        <canvas #salesChart baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="'line'">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Pie Chart: Status -->
+    <div class="chart-card">
+      <h3>
+        <span style="font-size: 1.2rem;">📊</span>
+        Estado de Reservas
+      </h3>
+      <div class="chart-wrapper">
+        <canvas #statusChart baseChart [data]="pieChartData" [options]="pieChartOptions" [type]="'pie'">
+        </canvas>
+      </div>
+    </div>
+
+  </div>
+
+  }
+
+</div>

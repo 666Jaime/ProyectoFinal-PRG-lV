@@ -1,0 +1,287 @@
+<div class="reservas-container animate-in">
+  
+  <!-- Header Section -->
+  <header class="glass-header">
+    <div class="header-content">
+      <h1>Gestión de Citas</h1>
+      <p>Control de reservas, eventos y flujos de pago exclusivos</p>
+    </div>
+    <button (click)="showForm.set(!showForm())" class="px-8 py-4 bg-neutral-900 text-white rounded-full font-black flex items-center gap-3 hover:bg-neutral-800 transition-all shadow-xl">
+      @if (showForm()) {
+        <span class="text-xl">✕</span>
+        <span>Cerrar Registro</span>
+      } @else {
+        <span class="text-2xl font-light">+</span>
+        <span>Registro Manual</span>
+      }
+    </button>
+  </header>
+
+  <!-- Quick Info Banner -->
+  <div class="mb-10 p-6 bg-amber-50 border-2 border-amber-100 rounded-[2rem] flex items-center gap-5 shadow-sm">
+    <span class="text-3xl">💡</span>
+    <div>
+      <h4 class="text-[10px] font-black uppercase tracking-widest text-amber-600 mb-1">Nota de Sistema</h4>
+      <p class="text-sm font-semibold text-amber-900">Las reservas en estado <span class="italic">Pendiente</span> o <span class="italic">Confirmada</span> bloquean automáticamente el stock en el catálogo.</p>
+    </div>
+  </div>
+
+  @if (feedback()) {
+    <div class="mb-8 p-5 bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-2xl font-bold flex items-center gap-3 animate-in">
+      <span>✅</span> {{ feedback() }}
+    </div>
+  }
+
+  @if (error()) {
+    <div class="mb-8 p-5 bg-red-50 border border-red-100 text-red-800 rounded-2xl font-bold flex items-center gap-3 animate-shake">
+      <span>⚠️</span> {{ error() }}
+    </div>
+  }
+
+  <!-- Manual Registration Form -->
+  @if (showForm()) {
+    <section class="form-section">
+      <div class="form-title-group">
+        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-amber-500 mb-2 block">Nueva Solicitud Directa</span>
+        <h2 class="text-3xl font-black text-neutral-900">Registrar Venta o Alquiler</h2>
+        <p class="text-neutral-400 font-medium mt-2">Completa los datos de la clienta para formalizar la reserva manual.</p>
+      </div>
+
+      <form (ngSubmit)="onManualSubmit()" class="space-y-12">
+        <div class="form-grid">
+          <!-- Col 1: Customer Info -->
+          <div class="space-y-8">
+            <h3 class="text-sm font-black uppercase tracking-widest border-b border-neutral-100 pb-4 flex items-center gap-2">
+              <span class="text-amber-500">01.</span> Información del Cliente
+            </h3>
+            <div class="input-field">
+              <label>Nombre Completo *</label>
+              <input type="text" [(ngModel)]="form.nombre" name="nombre" class="premium-input" placeholder="Ej: Valentina Morales">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="input-field">
+                <label>WhatsApp / Teléfono</label>
+                <input type="text" [(ngModel)]="form.telefono" name="telefono" class="premium-input" placeholder="+591 ...">
+              </div>
+              <div class="input-field">
+                <label>Correo Electrónico</label>
+                <input type="email" [(ngModel)]="form.email" name="email" class="premium-input" placeholder="cliente@lux.com">
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Selection -->
+          <div class="space-y-8">
+            <h3 class="text-sm font-black uppercase tracking-widest border-b border-neutral-100 pb-4 flex items-center gap-2">
+              <span class="text-amber-500">02.</span> Detalles del Pedido
+            </h3>
+            <div class="input-field">
+              <label>Seleccionar Vestido *</label>
+              <select [(ngModel)]="form.vestidoId" name="vestidoId" class="premium-input">
+                <option value="">— Elegir prenda del catálogo —</option>
+                @for (v of vestidosDisponibles(); track v.id) {
+                  <option [value]="v.id">{{ v.nombre }}</option>
+                }
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="input-field">
+                <label>Talla</label>
+                <input type="text" [(ngModel)]="form.talla" name="talla" class="premium-input" placeholder="Ej: M">
+              </div>
+              <div class="input-field">
+                <label>Modalidad</label>
+                <select [(ngModel)]="form.tipo" name="tipo" class="premium-input">
+                  <option value="alquiler">Alquiler</option>
+                  <option value="compra">Compra Directa</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-field">
+              <label>Fecha Estimada del Evento</label>
+              <input type="date" [(ngModel)]="form.fechaEvento" name="fechaEvento" class="premium-input">
+            </div>
+          </div>
+        </div>
+
+        <div class="input-field">
+          <label>Observaciones Especiales</label>
+          <textarea [(ngModel)]="form.mensaje" name="mensaje" rows="2" class="premium-input" placeholder="Ajustes de bastilla, accesorios adicionales..."></textarea>
+        </div>
+
+        <div class="flex justify-center pt-10">
+          <button type="submit" [disabled]="saving()" class="px-12 py-5 bg-neutral-900 text-white rounded-full font-black flex items-center gap-3 hover:bg-neutral-800 transition-all shadow-2xl active:scale-95 disabled:opacity-50">
+            @if (saving()) {
+              <div class="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+              <span>Sincronizando...</span>
+            } @else {
+              <span>✨ REGISTRAR RESERVA</span>
+            }
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <!-- List Table -->
+  <section class="table-card">
+    @if (loading()) {
+      <div class="p-20 text-center flex flex-col items-center">
+        <div class="w-12 h-12 border-4 border-neutral-100 border-t-amber-500 rounded-full animate-spin mb-4"></div>
+        <p class="text-xs font-black uppercase tracking-[0.2em] text-neutral-400">Actualizando Listado...</p>
+      </div>
+    } @else if (reservas().length === 0) {
+      <div class="p-20 text-center flex flex-col items-center">
+        <span class="text-6xl mb-6">📅</span>
+        <h3 class="text-2xl font-black text-neutral-800">Sin Solicitudes</h3>
+        <p class="text-neutral-500 mt-2">No se han registrado reservas aún.</p>
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="premium-table">
+          <thead>
+            <tr>
+              <th class="w-[12%]">Recepción</th>
+              <th class="w-[25%]">Detalles Clienta</th>
+              <th class="w-[25%]">Vestido & Talla</th>
+              <th class="w-[12%] text-center">Estado Flujo</th>
+              <th class="w-[12%]">Finanzas</th>
+              <th class="w-[14%] text-right">Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of reservas(); track r.id) {
+              <tr class="hover:bg-neutral-50/50 transition-all">
+                <td>
+                  <div class="text-[11px] font-black text-neutral-900">{{ r.creado_en | date:'dd MMM, yyyy' }}</div>
+                  <div class="text-[9px] font-bold text-neutral-400 uppercase">{{ r.creado_en | date:'HH:mm' }} hs</div>
+                </td>
+                <td>
+                  <div class="client-name">{{ r.nombre_cliente }}</div>
+                  <div class="client-contact">
+                    <span class="font-bold text-amber-600">📞 {{ r.telefono }}</span>
+                    <br>
+                    <span class="text-[10px] opacity-70">{{ r.email }}</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="font-black text-sm text-neutral-800 leading-tight">{{ r.vestido_nombre || 'CONSULTA GENERAL' }}</div>
+                  <div class="flex items-center gap-2 mt-2">
+                    <span class="px-2 py-0.5 bg-white border border-neutral-200 rounded text-[9px] font-black">TALLA: {{ r.talla || 'A CONF.' }}</span>
+                    <span class="text-[10px] font-bold text-rose-500 italic">Ev: {{ r.fecha_evento ? (r.fecha_evento | date:'dd/MM/yy') : '--/--/--' }}</span>
+                  </div>
+                </td>
+                <td class="text-center">
+                  <span class="status-pill" [class]="'status-' + r.estado">
+                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                    {{ getEstadoLabel(r.estado) }}
+                  </span>
+                </td>
+                <td>
+                  @if (r.adelanto) {
+                    <div class="font-black text-neutral-900">Bs. {{ r.adelanto | number:'1.0-0' }}</div>
+                    <div class="text-[8px] font-black uppercase text-neutral-400 mt-1">{{ r.forma_pago }}</div>
+                  } @else {
+                    <span class="text-[10px] font-black text-neutral-300 italic">PAGO PENDIENTE</span>
+                  }
+                </td>
+                <td class="text-right">
+                  <div class="action-group">
+                    <button (click)="abrirModalPago(r)" class="btn-action btn-pago" title="Registrar Pago">💸</button>
+                    
+                    @if (r.estado !== 'confirmada' && r.estado !== 'entregada') {
+                      <button (click)="actualizarEstado(r, 'confirmada')" [disabled]="updatingId() === r.id" class="btn-action btn-confirm">Confirmar</button>
+                    }
+                    @if (r.estado === 'confirmada') {
+                      <button (click)="actualizarEstado(r, 'entregada')" [disabled]="updatingId() === r.id" class="btn-action btn-deliver">Entregar</button>
+                    }
+                    @if (r.estado !== 'cancelada') {
+                      <button (click)="actualizarEstado(r, 'cancelada')" [disabled]="updatingId() === r.id" class="btn-action btn-cancel">✕</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <!-- Payments Modal -->
+  @if (showPagoModal()) {
+    <div class="modal-overlay animate-in" (click)="$event.target === $event.currentTarget && cerrarModalPago()">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 class="text-2xl font-black text-neutral-900">Registrar Pago</h2>
+            <p class="text-[10px] font-black uppercase tracking-widest text-neutral-400 mt-1">CLIENTA: {{ pagoReservaClient() }}</p>
+          </div>
+          <button (click)="cerrarModalPago()" class="w-10 h-10 rounded-full bg-neutral-100 hover:bg-neutral-200 transition-all flex items-center justify-center font-bold text-neutral-500">✕</button>
+        </div>
+
+        <div class="modal-body space-y-8">
+          <!-- Historial -->
+          <div>
+            <h3 class="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-4 border-b border-neutral-100 pb-2">Historial de Transacciones</h3>
+            @if (loadingPagos()) {
+              <p class="text-center italic text-neutral-400 text-sm">Buscando registros...</p>
+            } @else if (pagosHistorial().length === 0) {
+              <div class="bg-neutral-50 p-4 rounded-xl text-center">
+                <p class="text-xs font-bold text-neutral-400">Sin pagos registrados en esta reserva.</p>
+              </div>
+            } @else {
+              <div class="space-y-3">
+                @for (p of pagosHistorial(); track p.id) {
+                  <div class="flex justify-between items-center p-4 bg-white border border-neutral-100 rounded-2xl shadow-sm">
+                    <div>
+                      <div class="font-black text-neutral-900">Bs. {{ p.monto | number:'1.0-0' }}</div>
+                      <div class="text-[9px] font-bold text-neutral-400 uppercase">{{ p.metodo_pago }} {{ p.referencia ? '• ' + p.referencia : '' }}</div>
+                    </div>
+                    <div class="text-[9px] font-black text-neutral-300 text-right uppercase">
+                      {{ p.creado_en | date:'dd/MM/yy' }}<br>{{ p.creado_en | date:'HH:mm' }}
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Nuevo Pago -->
+          <div>
+            <h3 class="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-4 border-b border-neutral-100 pb-2">Nuevo Ingreso</h3>
+            <div class="space-y-5">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="input-field">
+                  <label>Monto a Ingresar (Bs)</label>
+                  <input type="number" [(ngModel)]="pagoForm.monto" name="p-monto" class="premium-input" placeholder="0">
+                </div>
+                <div class="input-field">
+                  <label>Método de Pago</label>
+                  <select [(ngModel)]="pagoForm.metodo" name="p-metodo" class="premium-input">
+                    <option value="transferencia">Transferencia</option>
+                    <option value="qr">Pago QR</option>
+                    <option value="efectivo">Efectivo</option>
+                  </select>
+                </div>
+              </div>
+              <div class="input-field">
+                <label>Referencia / Nro Comprobante</label>
+                <input type="text" [(ngModel)]="pagoForm.referencia" name="p-ref" class="premium-input" placeholder="Ej: #998877">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8 bg-neutral-50 border-t border-neutral-100 flex justify-end gap-3">
+          <button (click)="cerrarModalPago()" class="px-6 py-3 rounded-xl font-bold text-sm text-neutral-500 hover:bg-neutral-100 transition-all">Descartar</button>
+          <button (click)="registrarPago()" [disabled]="!pagoForm.monto || updatingId()?.startsWith('pago_')" 
+                  class="px-8 py-3 bg-neutral-900 text-white rounded-xl font-black text-sm uppercase tracking-widest hover:bg-neutral-800 shadow-lg disabled:opacity-50">
+            Confirmar Pago
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

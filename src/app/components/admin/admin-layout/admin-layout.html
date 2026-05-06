@@ -1,0 +1,83 @@
+<!-- Panel de Administración — Alicia Styles -->
+<div class="admin-shell">
+
+  <!-- ======= BARRA LATERAL ======= -->
+  <aside class="admin-sidebar" role="navigation" aria-label="Panel de administración">
+    <div class="admin-brand">
+      <span class="admin-brand-icon">✦</span>
+      <div>
+        <div class="admin-brand-name">Alicia Styles</div>
+        <div class="admin-brand-sub">Panel de administración</div>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <a routerLink="/admin/vestidos"
+         routerLinkActive="admin-nav-link--active"
+         class="admin-nav-link"
+         id="nav-admin-vestidos"
+         title="Gestionar vestidos del catálogo">
+        <span class="admin-nav-icon" aria-hidden="true">👗</span>
+        <span>Vestidos del catálogo</span>
+      </a>
+      <a routerLink="/admin/reservas"
+         routerLinkActive="admin-nav-link--active"
+         class="admin-nav-link"
+         id="nav-admin-reservas"
+         title="Ver y gestionar reservas">
+        <span class="admin-nav-icon" aria-hidden="true">📋</span>
+        <span>Reservas recibidas</span>
+      </a>
+      <a routerLink="/admin/mensajes"
+         routerLinkActive="admin-nav-link--active"
+         class="admin-nav-link"
+         id="nav-admin-mensajes"
+         title="Ver consultas de clientes">
+        <span class="admin-nav-icon" aria-hidden="true">💬</span>
+        <span>Bandeja de Mensajes</span>
+      </a>
+      <a routerLink="/admin/reportes"
+         routerLinkActive="admin-nav-link--active"
+         class="admin-nav-link"
+         id="nav-admin-reportes"
+         title="Ver estadísticas y reportes">
+        <span class="admin-nav-icon" aria-hidden="true">📊</span>
+        <span>Reportes y Ventas</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <a routerLink="/home" class="admin-back-store" id="btn-volver-tienda-admin">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/>
+        </svg>
+        Volver a la tienda
+      </a>
+
+      @if (currentUser()) {
+        <div class="admin-user-row">
+          <div class="admin-user-avatar" aria-hidden="true">
+            {{ currentUser()!.email?.[0]?.toUpperCase() ?? 'A' }}
+          </div>
+          <div class="admin-user-info">
+            <span class="admin-user-label">Sesión activa</span>
+            <span class="admin-user-email">{{ currentUser()!.email }}</span>
+          </div>
+        </div>
+      }
+
+      <button (click)="onLogout()" class="admin-logout-btn" id="btn-cerrar-sesion">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- ======= CONTENIDO PRINCIPAL ======= -->
+  <main class="admin-main" id="admin-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

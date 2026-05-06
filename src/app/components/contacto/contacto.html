@@ -1,0 +1,276 @@
+<section class="contact-header">
+  <div class="container">
+    <span class="section-tag">✦ Estamos para ayudarte</span>
+    <h1>Contacto y reservas</h1>
+    <p>Completa tus datos y te confirmaremos disponibilidad, talla y siguientes pasos para tu evento.</p>
+  </div>
+</section>
+
+<section class="contact-main">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <div class="info-card">
+        <h2>¿Cómo te ayudamos?</h2>
+        <p>Te orientamos sobre disponibilidad, tallas, compra, alquiler y pago del adelanto para que reserves sin
+          complicaciones.</p>
+
+        <ul class="info-list">
+          <li>
+            <div class="info-icon">📍</div>
+            <div>
+              <strong>Ubicación</strong>
+              <span>C/Gral. trigo y Circunvalacion, Nro. XXX<br>Tarija, Bolivia</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-icon">📞</div>
+            <div>
+              <strong>Teléfono / WhatsApp</strong>
+              <span>+591 XXXXXXXX</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-icon">🕐</div>
+            <div>
+              <strong>Horario de atención</strong>
+              <span>Lunes a sábado<br>9:00 AM – 7:00 PM</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="price-guide">
+        <h3>Antes de reservar</h3>
+        <div class="price-guide-row">
+          <span class="badge badge-alquiler">Alquiler</span>
+          <span>Consulta fechas y talla disponible</span>
+        </div>
+        <div class="price-guide-row">
+          <span class="badge badge-venta">Compra</span>
+          <span>Requiere adelanto del 30%</span>
+        </div>
+        <div class="price-guide-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          Si un vestido ya fue apartado, lo verás como no disponible y el sistema evitará una reserva duplicada.
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <div class="map-inner">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--rose-500)" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Alicia Styles</span>
+          <small>Atención personalizada para cada reserva</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-col">
+      @if (enviado()) {
+      <div class="success-card" id="success-message">
+        <div class="success-icon">✅</div>
+        <h2>Solicitud enviada</h2>
+        <p>{{ exito() || 'Recibimos tu solicitud y nos comunicaremos contigo para confirmarla.' }}</p>
+        <button class="btn btn-primary" (click)="nuevaSolicitud()" id="btn-nueva-reserva">
+          Hacer otra solicitud
+        </button>
+      </div>
+      } @else if (vestidoFaltante()) {
+      <div class="missing-dress-card animate-in">
+        <div class="missing-icon">👗</div>
+        <h2>¡Elige tu vestido ideal!</h2>
+        <p>Para brindarte una atención personalizada, primero debes elegir el diseño que te encanta de nuestra
+          colección.</p>
+        <a routerLink="/catalogo" class="btn btn-primary w-full" id="btn-ir-catalogo">
+          Ver catálogo de vestidos
+        </a>
+        <p class="mt-4 text-xs text-neutral-400">Cualquier pedido debe ser seleccionado previamente del catálogo.</p>
+      </div>
+      } @else {
+      <form class="contact-form" (ngSubmit)="onSubmit()" id="reservation-form" #formRef="ngForm">
+        <div class="form-mode-toggle flex justify-center mb-8 bg-neutral-100 p-1.5 rounded-full w-max mx-auto border border-neutral-200 shadow-inner">
+          <button type="button" class="px-6 py-2 rounded-full font-bold text-sm transition-all"
+                  [class]="modoContacto() === 'reserva' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500 hover:text-neutral-700'"
+                  (click)="modoContacto.set('reserva')">
+            Hacer Reserva
+          </button>
+          <button type="button" class="px-6 py-2 rounded-full font-bold text-sm transition-all"
+                  [class]="modoContacto() === 'mensaje' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500 hover:text-neutral-700'"
+                  (click)="modoContacto.set('mensaje')">
+            Consulta General
+          </button>
+        </div>
+
+        <div class="form-header">
+          <h2>
+            @if (modoContacto() === 'mensaje') { Envíanos tu consulta }
+            @else { {{ reservaGuiada() ? 'Finaliza tu reserva' : 'Reserva tu vestido' }} }
+          </h2>
+          <p>
+            @if (modoContacto() === 'mensaje') { Te responderemos lo antes posible a tu correo o WhatsApp. }
+            @else { Completa tus datos para confirmar disponibilidad y apartar tu diseño. }
+          </p>
+        </div>
+
+        @if (reservaGuiada()) {
+        <div class="prefill-card" id="prefill-card">
+          <div class="prefill-img"
+            [style.backgroundImage]="vestidoSeleccionado?.imagen_url ? 'url(' + vestidoSeleccionado?.imagen_url + ')' : ''">
+          </div>
+          <div class="prefill-content">
+            <span class="prefill-tag">Vestido elegido</span>
+            <h3>{{ vestidoSeleccionado?.nombre || form.vestido }}</h3>
+            <p class="text-xs text-neutral-500">Tallas: {{ vestidoSeleccionado?.tallas?.join(', ') || 'A confirmar' }}
+            </p>
+          </div>
+          <button type="button" class="prefill-clear" (click)="limpiarVestidoSeleccionado()" title="Elegir otro">
+            ✕
+          </button>
+        </div>
+        }
+
+        @if (reservaBloqueada) {
+        <div class="form-warning" id="reservation-locked">
+          Este vestido ya no está disponible. Elige otro diseño o contáctanos para recomendarte uno similar.
+        </div>
+        }
+
+        @if (modoContacto() === 'reserva') {
+        <div class="service-toggle" id="service-toggle">
+          <button type="button" class="toggle-btn" [class.active]="tipoServicio() === 'alquiler'"
+            (click)="setTipo('alquiler')" id="toggle-alquiler">
+            <span class="toggle-icon">🕐</span>
+            <span class="toggle-label">Alquiler</span>
+            <span class="toggle-sub">Uso temporal</span>
+          </button>
+          <button type="button" class="toggle-btn" [class.active]="tipoServicio() === 'compra'"
+            (click)="setTipo('compra')" id="toggle-compra">
+            <span class="toggle-icon">💛</span>
+            <span class="toggle-label">Compra</span>
+            <span class="toggle-sub">Adelanto 30%</span>
+          </button>
+        </div>
+        }
+
+        <div class="form-section">
+          <h3 class="form-section-title">Tus datos de contacto</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inp-nombre">Tu nombre completo *</label>
+              <input id="inp-nombre" type="text" [(ngModel)]="form.nombre" name="nombre" placeholder="Nombre y apellido"
+                required>
+            </div>
+            <div class="form-group">
+              <label for="inp-telefono">Tu WhatsApp o celular *</label>
+              <input id="inp-telefono" type="tel" [(ngModel)]="form.telefono" name="telefono" placeholder="+591 ..."
+                required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inp-email">Tu correo electrónico *</label>
+            <input id="inp-email" type="email" [(ngModel)]="form.email" name="email" placeholder="tucorreo@email.com"
+              required>
+          </div>
+        </div>
+
+        @if (modoContacto() === 'reserva') {
+        <div class="form-section">
+          <h3 class="form-section-title">Detalles del evento</h3>
+
+          <!-- Solo mostramos el selector si NO es reserva guiada -->
+          @if (!reservaGuiada()) {
+          <div class="form-group">
+            <label for="inp-vestido">Vestido de interés *</label>
+            <select id="inp-vestido" [ngModel]="form.vestidoId" (ngModelChange)="onVestidoChange($event)"
+              name="vestidoId" required>
+              <option value="">— Elige un vestido del catálogo —</option>
+              @for (d of vestidosSeleccionables; track d.id) {
+              <option [value]="d.id">{{ d.nombre }} ({{ d.disponible ? 'Disponible' : 'Reservado' }})</option>
+              }
+            </select>
+          </div>
+          }
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inp-talla">Talla sugerida</label>
+              <select id="inp-talla" [(ngModel)]="form.talla" name="talla">
+                <option value="">— Selecciona —</option>
+                @for (t of tallas; track t) {
+                <option [value]="t">{{ t }}</option>
+                }
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inp-fecha">Fecha del evento</label>
+              <input id="inp-fecha" type="date" [(ngModel)]="form.fechaEvento" name="fechaEvento" [min]="minFecha">
+            </div>
+          </div>
+        </div>
+        }
+
+        @if (modoContacto() === 'reserva' && tipoServicio() === 'compra') {
+        <div class="form-section compra-section animate-in" id="compra-section">
+          <h3 class="form-section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+              <line x1="1" y1="10" x2="23" y2="10" />
+            </svg>
+            Detalles de compra
+          </h3>
+          <div class="compra-info">
+            <div class="compra-summary">
+              <span>Precio estimado:</span>
+              <strong>{{ form.precioVestido ? ('Bs. ' + form.precioVestido) : 'A confirmar' }}</strong>
+            </div>
+            <div class="compra-summary highlight">
+              <span>Adelanto requerido (30%):</span>
+              <strong>{{ form.precioVestido ? ('Bs. ' + adelanto) : 'A confirmar' }}</strong>
+            </div>
+            <p class="text-[10px] text-neutral-500 mt-2">El pago exacto se coordinará internamente luego de enviar tu solicitud.</p>
+          </div>
+          <div class="form-group mt-4">
+            <label for="inp-pago">Método de pago preferido</label>
+            <select id="inp-pago" [(ngModel)]="form.formaPago" name="formaPago">
+              <option value="">— Selecciona —</option>
+              <option value="transferencia">Transferencia Bancaria</option>
+              <option value="qr">Pago con QR</option>
+              <option value="efectivo">Efectivo (en tienda)</option>
+            </select>
+          </div>
+        </div>
+        }
+
+        <div class="form-section">
+          <h3 class="form-section-title">
+            @if (modoContacto() === 'mensaje') { Mensaje } @else { ¿Algo más que debamos saber? }
+          </h3>
+          <div class="form-group">
+            <textarea id="inp-mensaje" [(ngModel)]="form.mensaje" name="mensaje" rows="3"
+              [placeholder]="modoContacto() === 'mensaje' ? 'Escribe aquí tu consulta...' : 'Ej. Necesito que el vestido tenga mangas...'" [required]="modoContacto() === 'mensaje'"></textarea>
+          </div>
+        </div>
+
+        @if (error()) {
+        <div class="form-error" id="form-error">{{ error() }}</div>
+        }
+
+        <button type="submit" class="btn btn-primary w-full py-4 text-lg" id="btn-submit-reserva"
+          [disabled]="!puedeEnviar">
+          @if (enviando()) {
+          <span class="spinner"></span> Procesando solicitud...
+          } @else {
+          {{ tipoServicio() === 'alquiler' ? 'Solicitar Alquiler Ahora' : 'Confirmar Reserva de Compra' }}
+          }
+        </button>
+      </form>
+      }
+    </div>
+  </div>
+</section>
